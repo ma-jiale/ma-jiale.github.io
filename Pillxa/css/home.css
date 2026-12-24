@@ -1,0 +1,161 @@
+/* Product hero */
+.product-hero {
+  background: #f2e7db url("../assets/images/a1-desk.webp") center / cover no-repeat;
+}
+
+.product-layout {
+  position: relative;
+  min-height: clamp(540px, 44.45vw, 720px);
+  padding-block: clamp(62px, 5.42vw, 90px) 60px;
+}
+
+.product-copy h1 {
+  font-size: clamp(64px, 6.25vw, 90px);
+  line-height: 1.29;
+  letter-spacing: -0.027em;
+}
+
+.product-copy h1 span {
+  font-family: "Geist", "Inter", Arial, sans-serif;
+  font-size: 1.11em;
+  line-height: 1;
+  letter-spacing: -0.048em;
+}
+
+.product-copy p {
+  margin-top: 11px;
+  color: #282726;
+  font-size: clamp(21px, 2vw, 28px);
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: 1px;
+}
+
+.learn-more {
+  min-width: 148px;
+  margin-top: 26px;
+}
+
+.learn-more::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: url("../assets/icons/arrow.svg") center / contain no-repeat;
+}
+
+/* This guide is a separate layer so the product photo can be swapped easily. */
+.render-guide {
+  position: absolute;
+  left: 51.1%;
+  top: 17.8%;
+  width: 36.7%;
+  height: 58.75%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  background: url("../assets/icons/frame.svg") center / 100% 100% no-repeat;
+  color: #574f47;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Brand news */
+.news {
+  padding-block: 56px 89px;
+}
+
+.empty-news {
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  margin-top: 33px;
+  color: var(--muted);
+  line-height: 26px;
+}
+
+#product-details {
+  width: min(380px, 100% - 40px);
+  border: 0;
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  color: var(--ink);
+}
+
+#product-details::backdrop {
+  background: rgb(10 12 16 / 40%);
+}
+
+#product-details p {
+  margin: 12px 0 24px;
+  color: var(--muted);
+}
+
+#product-details button {
+  width: 130px;
+}
+
+@media (max-width: 760px) {
+  .product-hero {
+    background-position: 82% center;
+  }
+
+  .product-layout {
+    min-height: 560px;
+    padding-top: 52px;
+    text-align: center;
+  }
+
+  .product-copy h1 {
+    font-size: 53px;
+    line-height: 70px;
+    letter-spacing: -1.2px;
+  }
+
+  .product-copy p {
+    font-size: 19px;
+    line-height: 29px;
+    letter-spacing: 0.6px;
+  }
+
+  .learn-more {
+    min-width: 130px;
+    margin-top: 33px;
+  }
+
+  .learn-more::after {
+    width: 17px;
+    height: 17px;
+  }
+
+  .render-guide {
+    left: 50%;
+    top: 278px;
+    transform: translateX(-50%);
+    width: min(86%, 268px);
+    height: 202px;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .render-guide img {
+    width: 32px;
+  }
+
+  .news {
+    padding-block: 33px 55px;
+  }
+
+  .empty-news {
+    margin-top: 32px;
+    gap: 11px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .empty-news img {
+    width: 56px;
+  }
+}

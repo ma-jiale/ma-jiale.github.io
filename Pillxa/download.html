@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>陪尔工作台下载 · 陪尔官网</title>
+    <meta name="description" content="查看陪尔工作台电脑版和安卓版的安装包，选择适合你的 Windows 电脑或安卓设备的版本。">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/download.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/downloads.js" defer></script>
+  </head>
+
+  <body id="top">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="陪尔首页">
+          <img src="assets/logo.svg" alt="陪尔" width="104" height="30">
+        </a>
+
+        <!-- Native disclosures keep navigation usable even without JavaScript. -->
+        <nav class="navigation" aria-label="主导航">
+          <details name="navigation">
+            <summary class="current-section">软件</summary>
+            <div class="menu">
+              <div class="container">
+                <p class="menu-heading">探索软件</p>
+                <ul class="menu-list">
+                  <li><a href="download.html" aria-current="page">陪尔工作台</a></li>
+                  <li>陪尔照护<small>暂未开放</small></li>
+                  <li>陪尔亲友<small>暂未开放</small></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details name="navigation">
+            <summary>产品</summary>
+            <div class="menu">
+              <div class="container">
+                <p class="menu-heading">探索产品</p>
+                <ul class="menu-list">
+                  <li>陪尔 A1<small>暂未开放</small></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details name="navigation">
+            <summary>公司</summary>
+            <div class="menu">
+              <div class="container">
+                <p class="menu-heading">公司信息</p>
+                <ul class="menu-list">
+                  <li>关于陪尔<small>暂未开放</small></li>
+                  <li>品牌新闻<small>暂未开放</small></li>
+                  <li>联系我们<small>暂未开放</small></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details name="navigation">
+            <summary>支持</summary>
+            <div class="menu">
+              <p class="container empty-menu">暂无内容</p>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="download-hero" aria-labelledby="software-name">
+        <div class="container download-layout">
+          <div class="download-copy">
+            <h1 id="software-name">陪尔工作台</h1>
+            <p>管理长者药单，轻松每一次摆药。</p>
+
+            <!-- Each button points to a platform so visitors can choose a package. -->
+            <div class="platform-buttons">
+              <a class="button" href="#windows">
+                <img src="assets/icons/windows.svg" alt="" width="19" height="19">
+                下载电脑版
+              </a>
+              <a class="button" href="#android">
+                <img src="assets/icons/android.svg" alt="" width="23" height="23">
+                下载安卓版
+              </a>
+            </div>
+            <div class="release-info">
+              <span id="release-version" hidden></span>
+              <a href="#packages">查看全部安装包</a>
+            </div>
+          </div>
+
+          <img class="workbench-preview" src="assets/images/workbench.webp"
+               width="976" height="834" alt="一体机上显示的陪尔工作台摆药界面">
+        </div>
+      </section>
+
+      <!-- The data-package keys match the download addresses in js/downloads.js. -->
+      <section class="container packages" id="packages" aria-labelledby="packages-title">
+        <h2 id="packages-title">全部安装包</h2>
+        <div class="platforms">
+          <section class="platform" id="windows" aria-labelledby="windows-title">
+            <h3 id="windows-title">
+              <img src="assets/icons/windows.svg" alt="" width="25" height="25">
+              电脑版
+            </h3>
+            <ul>
+              <li>
+                <span class="package-name"><strong>64 位安装版</strong><small>推荐</small></span>
+                <span class="description">适用于 64 位 Windows 电脑</span>
+                <span class="format">EXE</span>
+                <a class="package-link" data-package="windowsSetup" aria-disabled="true">暂未开放</a>
+              </li>
+              <li>
+                <span class="package-name"><strong>64 位便携版</strong></span>
+                <span class="description">解压即可使用，无需安装</span>
+                <span class="format">ZIP</span>
+                <a class="package-link" data-package="windowsPortable" aria-disabled="true">暂未开放</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="platform" id="android" aria-labelledby="android-title">
+            <h3 id="android-title">
+              <img src="assets/icons/android.svg" alt="" width="31" height="31">
+              安卓版
+            </h3>
+            <ul>
+              <li>
+                <span class="package-name"><strong>ARM64</strong><small>推荐</small></span>
+                <span class="description">适用于大多数安卓手机和平板</span>
+                <span class="format">APK</span>
+                <a class="package-link" data-package="androidArm64" aria-disabled="true">暂未开放</a>
+              </li>
+              <li>
+                <span class="package-name"><strong>ARMv7</strong></span>
+                <span class="description">适用于 32 位 ARM 设备</span>
+                <span class="format">APK</span>
+                <a class="package-link" data-package="androidArmv7" aria-disabled="true">暂未开放</a>
+              </li>
+              <li>
+                <span class="package-name"><strong>x86_64</strong></span>
+                <span class="description">适用于 x86_64 设备和模拟器</span>
+                <span class="format">APK</span>
+                <a class="package-link" data-package="androidX64" aria-disabled="true">暂未开放</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="index.html" aria-label="陪尔首页">
+          <img src="assets/logo.svg" alt="陪尔" width="94" height="27">
+        </a>
+        <small>版权所有 © 2026 陪尔保留所有权</small>
+        <a class="back-to-top" href="#top">回到顶部</a>
+      </div>
+    </footer>
+  </body>
+</html>

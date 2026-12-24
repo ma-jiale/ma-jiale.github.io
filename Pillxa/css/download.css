@@ -1,0 +1,414 @@
+/* Software preview and platform shortcuts */
+.download-hero {
+  background: #08090d url("../assets/images/capsule.webp") center / cover no-repeat;
+  color: white;
+}
+
+.download-layout {
+  display: grid;
+  grid-template-columns: 44.8% 55.2%;
+  align-items: center;
+  min-height: clamp(470px, 41.67vw, 680px);
+}
+
+.workbench-preview {
+  width: min(78%, 488px);
+  justify-self: center;
+  margin-top: 9px;
+}
+
+.download-copy h1 {
+  font-size: clamp(52px, 5.56vw, 80px);
+  line-height: 1.275;
+  letter-spacing: -0.0225em;
+}
+
+.download-copy p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 32px;
+  color: #d4d6db;
+}
+
+.platform-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.platform-buttons .button {
+  width: 170px;
+  background: rgb(255 255 255 / 4%);
+  border-color: rgb(255 255 255 / 65%);
+}
+
+.platform-buttons .button:hover {
+  background: rgb(255 255 255 / 16%);
+}
+
+.platform-buttons img {
+  filter: brightness(0) invert(1);
+}
+
+.release-info, .release-info a {
+  display: flex;
+  align-items: center;
+}
+
+.release-info {
+  margin-top: 8px;
+  color: #b9bec9;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+#release-version::after {
+  content: "";
+  display: inline-block;
+  height: 1em;
+  margin-inline: 16px;
+  border-right: 1px solid #676d76;
+  vertical-align: -1px;
+}
+
+.release-info a {
+  min-height: 44px;
+  gap: 5px;
+  font-weight: 500;
+  color: #e2e4ea;
+}
+
+.release-info a::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: url("../assets/icons/down.svg") center / contain no-repeat;
+}
+
+.release-info a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Package groups and file details */
+.packages {
+  padding-block: 64px 49px;
+}
+
+.platforms {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+}
+
+.platform {
+  display: grid;
+  grid-template-columns: 25.16% 1fr;
+  box-shadow: inset 0 1px #d8dde5;
+  scroll-margin-top: 24px;
+}
+
+.platform h3 {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 14px;
+  margin-top: 21px;
+  font-size: 23px;
+  letter-spacing: -0.4px;
+  line-height: 34px;
+}
+
+.platform:target h3 {
+  color: var(--link);
+}
+
+.platform li {
+  display: grid;
+  grid-template-columns: 29.8% 43.4% 1fr auto;
+  align-items: center;
+  min-height: 76px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.platform li + li {
+  box-shadow: inset 0 1px #e6e8ed;
+}
+
+.package-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.package-name strong {
+  font-weight: 500;
+}
+
+#android strong {
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+}
+
+.package-name small {
+  border-radius: 4px;
+  padding: 2px 9px;
+  color: #075bda;
+  background: #eaf2ff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.description {
+  font-size: 15px;
+}
+
+.format {
+  font: 500 14px/24px Arial, sans-serif;
+}
+
+.package-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  min-width: 96px;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.package-link[href] {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--link);
+}
+
+.package-link[href]::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: url("../assets/icons/download.svg") center / contain no-repeat;
+}
+
+.package-link[href]:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Keep the first platform visually prominent on each screen size. */
+@media (min-width: 761px) {
+  .download-copy {
+    padding-top: 6px;
+  }
+
+  .platforms {
+    box-shadow: 0 1px #d8dde5;
+  }
+
+  .platform-buttons a[href="#windows"] {
+    background: var(--blue);
+    border-color: transparent;
+  }
+
+  .platform-buttons a[href="#windows"]:hover {
+    background: #064ecd;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  .platform-buttons {
+    gap: 10px;
+  }
+
+  .platform-buttons .button {
+    font-size: 15px;
+    gap: 6px;
+  }
+
+  .platform {
+    grid-template-columns: 21% 1fr;
+  }
+
+  .platform h3 {
+    font-size: 20px;
+    gap: 8px;
+  }
+
+  .package-name {
+    gap: 6px;
+    font-size: 16px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .package-link {
+    min-width: 72px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Fade the cropped capsule behind the controls for legible text. */
+  .download-hero {
+    background-image:
+      linear-gradient(#08090d 20%, rgb(8 9 13 / 84%) 52%, rgb(8 9 13 / 29%) 74%, transparent),
+      url("../assets/images/capsule.webp");
+    background-size: 100% 183px, auto 396px;
+    background-position: center 171px, 78.7% bottom;
+  }
+
+  .download-layout {
+    display: block;
+    padding-block: 53px 36px;
+    text-align: center;
+  }
+
+  .workbench-preview {
+    width: min(100%, 280px);
+    margin: 18px auto 0;
+  }
+
+  .download-copy h1 {
+    font-size: 50px;
+    line-height: 66px;
+    letter-spacing: -1.3px;
+  }
+
+  .download-copy p {
+    margin-top: 13px;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .platform-buttons {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 29px;
+  }
+
+  .platform-buttons .button {
+    width: 152px;
+  }
+
+  .platform-buttons a[href="#android"] {
+    order: -1;
+    border-color: transparent;
+    background: var(--blue);
+  }
+
+  .platform-buttons a[href="#android"]:hover {
+    background: #064ecd;
+  }
+
+  .platform-buttons img {
+    width: 18px;
+  }
+
+  .platform-buttons a[href="#android"] img {
+    width: 20px;
+  }
+
+  .release-info {
+    justify-content: center;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  #release-version::after {
+    margin-inline: 13px;
+  }
+
+  .packages {
+    padding-block: 36px 65px;
+  }
+
+  .packages h2 {
+    font-size: 25px;
+    line-height: 38px;
+  }
+
+  .platforms {
+    margin-top: 21px;
+    gap: 35px;
+  }
+
+  .platform {
+    display: block;
+    box-shadow: none;
+  }
+
+  #android {
+    order: -1;
+  }
+
+  .platform h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 30px;
+    gap: 10px;
+  }
+
+  #windows h3 img {
+    width: 19px;
+  }
+
+  #android h3 img {
+    width: 24px;
+  }
+
+  .platform ul {
+    box-shadow: inset 0 1px #d8dde5, 0 1px #d8dde5;
+  }
+
+  /* Move the note below the name while keeping the download on the right. */
+  .platform li {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "name format action"
+      "note note   action";
+    gap: 2px 8px;
+    align-content: center;
+    min-height: 78px;
+    padding-block: 8px 13px;
+  }
+
+  .package-name {
+    grid-area: name;
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .format {
+    grid-area: format;
+    font-size: 12px;
+  }
+
+  .description {
+    grid-area: note;
+    font-size: 13px;
+    line-height: 21px;
+  }
+
+  .package-link {
+    grid-area: action;
+    min-width: 70px;
+    gap: 5px;
+    margin-top: 5px;
+    font-size: 13px;
+  }
+
+  .package-link[href] {
+    font-size: 14px;
+  }
+
+  .package-link[href]::before {
+    width: 17px;
+    height: 17px;
+  }
+}
