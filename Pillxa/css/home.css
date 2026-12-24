@@ -5,12 +5,12 @@
 
 .product-layout {
   position: relative;
-  min-height: clamp(540px, 44.45vw, 720px);
-  padding-block: clamp(62px, 5.42vw, 90px) 60px;
+  min-height: clamp(378px, 44.45vw, 504px);
+  padding-block: clamp(44px, 5.42vw, 63px) 42px;
 }
 
 .product-copy h1 {
-  font-size: clamp(64px, 6.25vw, 90px);
+  font-size: clamp(45px, 6.25vw, 63px);
   line-height: 1.29;
   letter-spacing: -0.027em;
 }
@@ -23,27 +23,26 @@
 }
 
 .product-copy p {
-  margin-top: 11px;
+  margin-top: 8px;
   color: #282726;
-  font-size: clamp(21px, 2vw, 28px);
+  font-size: clamp(16px, 2vw, 20px);
   font-weight: 500;
-  line-height: 40px;
-  letter-spacing: 1px;
+  line-height: 28px;
+  letter-spacing: 0.7px;
 }
 
 .learn-more {
-  min-width: 148px;
-  margin-top: 26px;
+  margin-top: 18px;
 }
 
 .learn-more::after {
   content: "";
-  width: 20px;
-  height: 20px;
+  width: 14px;
+  height: 14px;
   background: url("../assets/icons/arrow.svg") center / contain no-repeat;
 }
 
-/* This guide is a separate layer so the product photo can be swapped easily. */
+/* The guide marks the product area in the desk scene. */
 .render-guide {
   position: absolute;
   left: 51.1%;
@@ -53,33 +52,40 @@
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 12px;
+  gap: 8px;
   background: url("../assets/icons/frame.svg") center / 100% 100% no-repeat;
   color: #574f47;
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.3px;
 }
 
 /* Brand news */
 .news {
-  padding-block: 56px 89px;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding-block: 40px 60px;
 }
 
 .empty-news {
   display: grid;
+  align-content: center;
   justify-items: center;
-  gap: 13px;
-  margin-top: 33px;
+  gap: 9px;
+  margin-top: 23px;
   color: var(--muted);
-  line-height: 26px;
+  font-size: 13px;
+  line-height: 20px;
 }
 
+/* Product availability dialog */
 #product-details {
-  width: min(380px, 100% - 40px);
+  width: 300px;
   border: 0;
   border-radius: 20px;
-  padding: 32px;
+  padding: 24px;
+  font-size: 14px;
   text-align: center;
   color: var(--ink);
 }
@@ -93,10 +99,6 @@
   color: var(--muted);
 }
 
-#product-details button {
-  width: 130px;
-}
-
 @media (max-width: 760px) {
   .product-hero {
     background-position: 82% center;
@@ -104,7 +106,7 @@
 
   .product-layout {
     min-height: 560px;
-    padding-top: 52px;
+    padding-block: 52px 60px;
     text-align: center;
   }
 
@@ -115,13 +117,13 @@
   }
 
   .product-copy p {
+    margin-top: 11px;
     font-size: 19px;
     line-height: 29px;
     letter-spacing: 0.6px;
   }
 
   .learn-more {
-    min-width: 130px;
     margin-top: 33px;
   }
 
@@ -136,12 +138,7 @@
     transform: translateX(-50%);
     width: min(86%, 268px);
     height: 202px;
-    gap: 8px;
     font-size: 13px;
-  }
-
-  .render-guide img {
-    width: 32px;
   }
 
   .news {
@@ -157,5 +154,11 @@
 
   .empty-news img {
     width: 56px;
+  }
+
+  #product-details {
+    width: min(380px, 100% - 40px);
+    padding: 32px;
+    font-size: inherit;
   }
 }

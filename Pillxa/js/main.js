@@ -1,4 +1,4 @@
-// Each menu opens with its native summary button.
+// Native details elements handle opening and switching menus.
 const navigation = document.querySelector(".navigation");
 
 function closeMenu(restoreFocus = false) {
@@ -9,25 +9,23 @@ function closeMenu(restoreFocus = false) {
   if (restoreFocus) menu.querySelector("summary").focus();
 }
 
-document.addEventListener("click", (event) => {
+function closeMenuOutsideNavigation(event) {
   if (!navigation.contains(event.target)) closeMenu();
-});
+}
 
-document.addEventListener("focusin", (event) => {
-  if (!navigation.contains(event.target)) closeMenu();
-});
+document.addEventListener("click", closeMenuOutsideNavigation);
+document.addEventListener("focusin", closeMenuOutsideNavigation);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu(true);
 });
 
-// Dismiss the menu on page scroll without hiding the scrollbar or shifting the layout.
 window.addEventListener("scroll", () => closeMenu());
 
-// Browsers can restore an open disclosure when navigating back.
+// Browsers can restore an open menu from the page cache.
 window.addEventListener("pageshow", () => closeMenu());
 
-// The notice is only needed until a product page is available.
+// The product dialog belongs to the homepage.
 const learnMore = document.querySelector("button.learn-more");
 const productDetails = document.getElementById("product-details");
 if (learnMore && productDetails) {

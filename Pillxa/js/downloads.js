@@ -1,4 +1,4 @@
-// Edit only this block for a new release. Leave unavailable packages blank.
+// Each release includes a version number and a URL for each published package.
 const release = {
   version: "0.10.1",
   windowsSetup: "",
@@ -14,7 +14,7 @@ if (release.version) {
   version.hidden = false;
 }
 
-// Keep the default unavailable label until a file address is supplied.
+// Packages without a URL retain their unavailable label.
 document.querySelectorAll("[data-package]").forEach((link) => {
   const url = (release[link.dataset.package] || "").trim();
   if (!url) return;

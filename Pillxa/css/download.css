@@ -6,38 +6,38 @@
 
 .download-layout {
   display: grid;
-  grid-template-columns: 44.8% 55.2%;
+  grid-template-columns: 45% 1fr;
   align-items: center;
-  min-height: clamp(470px, 41.67vw, 680px);
+  min-height: clamp(330px, 41.67vw, 476px);
+  padding-top: 4px;
 }
 
 .workbench-preview {
-  width: min(78%, 488px);
+  width: min(78%, 342px);
   justify-self: center;
-  margin-top: 9px;
 }
 
 .download-copy h1 {
-  font-size: clamp(52px, 5.56vw, 80px);
+  font-size: clamp(40px, 5.56vw, 56px);
   line-height: 1.275;
   letter-spacing: -0.0225em;
 }
 
 .download-copy p {
-  margin-top: 18px;
-  font-size: clamp(17px, 1.5vw, 21px);
-  line-height: 32px;
+  margin-top: 13px;
+  font-size: clamp(14px, 1.5vw, 15px);
+  line-height: 22px;
   color: #d4d6db;
 }
 
 .platform-buttons {
   display: flex;
-  gap: 14px;
-  margin-top: 40px;
+  gap: 10px;
+  margin-top: 28px;
 }
 
 .platform-buttons .button {
-  width: 170px;
+  width: 120px;
   background: rgb(255 255 255 / 4%);
   border-color: rgb(255 255 255 / 65%);
 }
@@ -50,29 +50,42 @@
   filter: brightness(0) invert(1);
 }
 
+/* The primary shortcut matches the first group in the package list. */
+@media (width > 760px) {
+  .platform-buttons a[href="#windows"] {
+    background: var(--blue);
+    border-color: transparent;
+  }
+
+  .platform-buttons a[href="#windows"]:hover {
+    background: var(--blue-hover);
+  }
+}
+
+/* Release version and package index */
 .release-info, .release-info a {
   display: flex;
   align-items: center;
 }
 
 .release-info {
-  margin-top: 8px;
+  margin-top: 4px;
   color: #b9bec9;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 12px;
+  line-height: 20px;
 }
 
 #release-version::after {
   content: "";
   display: inline-block;
   height: 1em;
-  margin-inline: 16px;
+  margin-inline: 11px;
   border-right: 1px solid #676d76;
   vertical-align: -1px;
 }
 
 .release-info a {
-  min-height: 44px;
+  min-height: 32px;
   gap: 5px;
   font-weight: 500;
   color: #e2e4ea;
@@ -92,18 +105,19 @@
 
 /* Package groups and file details */
 .packages {
-  padding-block: 64px 49px;
+  padding-block: 44px 34px;
 }
 
 .platforms {
   display: flex;
   flex-direction: column;
-  margin-top: 40px;
+  margin-top: 28px;
+  box-shadow: 0 1px #d8dde5;
 }
 
 .platform {
   display: grid;
-  grid-template-columns: 25.16% 1fr;
+  grid-template-columns: 25% 1fr;
   box-shadow: inset 0 1px #d8dde5;
   scroll-margin-top: 24px;
 }
@@ -112,11 +126,11 @@
   display: flex;
   align-items: center;
   align-self: start;
-  gap: 14px;
-  margin-top: 21px;
-  font-size: 23px;
+  gap: 10px;
+  margin-top: 15px;
+  font-size: 17px;
   letter-spacing: -0.4px;
-  line-height: 34px;
+  line-height: 24px;
 }
 
 .platform:target h3 {
@@ -125,10 +139,11 @@
 
 .platform li {
   display: grid;
-  grid-template-columns: 29.8% 43.4% 1fr auto;
+  grid-template-columns: 30% 43% 1fr auto;
   align-items: center;
-  min-height: 76px;
-  line-height: 24px;
+  min-height: 54px;
+  font-size: 12px;
+  line-height: 20px;
   color: var(--muted);
 }
 
@@ -139,10 +154,9 @@
 .package-name {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   color: var(--ink);
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 13px;
 }
 
 .package-name strong {
@@ -156,7 +170,7 @@
 
 .package-name small {
   border-radius: 4px;
-  padding: 2px 9px;
+  padding: 1px 6px;
   color: #075bda;
   background: #eaf2ff;
   font-size: 12px;
@@ -164,12 +178,9 @@
   line-height: 18px;
 }
 
-.description {
-  font-size: 15px;
-}
-
 .format {
-  font: 500 14px/24px Arial, sans-serif;
+  font-family: Arial, sans-serif;
+  font-weight: 500;
 }
 
 .package-link {
@@ -177,21 +188,20 @@
   align-items: center;
   justify-content: flex-end;
   min-height: 44px;
-  min-width: 96px;
-  gap: 8px;
-  font-size: 14px;
+  min-width: 70px;
+  gap: 5px;
 }
 
 .package-link[href] {
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--link);
 }
 
 .package-link[href]::before {
   content: "";
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   background: url("../assets/icons/download.svg") center / contain no-repeat;
 }
 
@@ -200,61 +210,8 @@
   text-underline-offset: 4px;
 }
 
-/* Keep the first platform visually prominent on each screen size. */
-@media (min-width: 761px) {
-  .download-copy {
-    padding-top: 6px;
-  }
-
-  .platforms {
-    box-shadow: 0 1px #d8dde5;
-  }
-
-  .platform-buttons a[href="#windows"] {
-    background: var(--blue);
-    border-color: transparent;
-  }
-
-  .platform-buttons a[href="#windows"]:hover {
-    background: #064ecd;
-  }
-}
-
-@media (min-width: 761px) and (max-width: 980px) {
-  .platform-buttons {
-    gap: 10px;
-  }
-
-  .platform-buttons .button {
-    font-size: 15px;
-    gap: 6px;
-  }
-
-  .platform {
-    grid-template-columns: 21% 1fr;
-  }
-
-  .platform h3 {
-    font-size: 20px;
-    gap: 8px;
-  }
-
-  .package-name {
-    gap: 6px;
-    font-size: 16px;
-  }
-
-  .description {
-    font-size: 14px;
-  }
-
-  .package-link {
-    min-width: 72px;
-  }
-}
-
 @media (max-width: 760px) {
-  /* Fade the cropped capsule behind the controls for legible text. */
+  /* A gradient keeps the controls legible over the capsule. */
   .download-hero {
     background-image:
       linear-gradient(#08090d 20%, rgb(8 9 13 / 84%) 52%, rgb(8 9 13 / 29%) 74%, transparent),
@@ -281,14 +238,12 @@
   }
 
   .download-copy p {
-    margin-top: 13px;
     font-size: 16px;
     line-height: 26px;
   }
 
   .platform-buttons {
     justify-content: center;
-    gap: 10px;
     margin-top: 29px;
   }
 
@@ -303,7 +258,7 @@
   }
 
   .platform-buttons a[href="#android"]:hover {
-    background: #064ecd;
+    background: var(--blue-hover);
   }
 
   .platform-buttons img {
@@ -316,8 +271,12 @@
 
   .release-info {
     justify-content: center;
-    margin-top: 4px;
     font-size: 13px;
+    line-height: 22px;
+  }
+
+  .release-info a {
+    min-height: 44px;
   }
 
   #release-version::after {
@@ -336,6 +295,7 @@
   .platforms {
     margin-top: 21px;
     gap: 35px;
+    box-shadow: none;
   }
 
   .platform {
@@ -351,7 +311,6 @@
     margin: 0 0 8px;
     font-size: 19px;
     line-height: 30px;
-    gap: 10px;
   }
 
   #windows h3 img {
@@ -366,7 +325,7 @@
     box-shadow: inset 0 1px #d8dde5, 0 1px #d8dde5;
   }
 
-  /* Move the note below the name while keeping the download on the right. */
+  /* The description sits below the name and the action spans both rows. */
   .platform li {
     grid-template-columns: auto 1fr auto;
     grid-template-areas:
@@ -375,18 +334,22 @@
     gap: 2px 8px;
     align-content: center;
     min-height: 78px;
+    line-height: 24px;
     padding-block: 8px 13px;
   }
 
   .package-name {
     grid-area: name;
-    gap: 8px;
     font-size: 16px;
+    line-height: 26px;
+  }
+
+  .package-name small {
+    padding: 2px 9px;
   }
 
   .format {
     grid-area: format;
-    font-size: 12px;
   }
 
   .description {
@@ -397,8 +360,6 @@
 
   .package-link {
     grid-area: action;
-    min-width: 70px;
-    gap: 5px;
     margin-top: 5px;
     font-size: 13px;
   }

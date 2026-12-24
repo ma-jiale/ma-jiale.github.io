@@ -1,12 +1,13 @@
-/* Shared colors, type and page width */
+/* Shared colors and layout */
 :root {
   --ink: #121417;
   --muted: #646971;
   --blue: #105fef;
+  --blue-hover: #064ecd;
   --link: #0e5de4;
-  --gutter: clamp(24px, 6vw, 104px);
-  --header-height: 68px;
-  --content-width: 1232px;
+  --gutter: 6vw;
+  --header-height: 48px;
+  --content-width: 864px;
 }
 
 *,
@@ -19,11 +20,22 @@ body, h1, h2, h3, p, ul {
   margin: 0;
 }
 
+/* The main content fills the space between the header and footer. */
+body, main {
+  display: flex;
+  flex-direction: column;
+}
+
 body {
+  min-height: 100svh;
   background: white;
   color: var(--ink);
   font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   line-height: 1.5;
+}
+
+main {
+  flex: 1;
 }
 
 img {
@@ -53,9 +65,9 @@ ul {
 }
 
 h2 {
-  font-size: 36px;
-  line-height: 52px;
-  letter-spacing: -1px;
+  font-size: 25px;
+  line-height: 36px;
+  letter-spacing: -0.7px;
 }
 
 /* Header and full-width dropdowns */
@@ -81,10 +93,14 @@ h2 {
   min-height: 44px;
 }
 
+.header-inner img {
+  width: 74px;
+}
+
 .navigation {
-  gap: clamp(44px, 5.84vw, 84px);
+  gap: min(6vw, 55px);
   color: #303034;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -136,11 +152,11 @@ h2 {
   overflow-y: auto;
   overscroll-behavior: contain;
   background: white;
-  padding-block: 26px 32px;
+  padding-block: 16px 18px;
 }
 
 .menu-heading {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   color: #6e6e73;
   font-size: 12px;
   font-weight: 400;
@@ -149,25 +165,25 @@ h2 {
 
 .menu-list {
   color: #212124;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.45px;
-  line-height: 42px;
+  line-height: 30px;
 }
 
 .menu-list small {
-  margin-left: 20px;
+  margin-left: 14px;
   font-size: 12px;
   line-height: 18px;
   font-weight: 400;
   letter-spacing: normal;
-  vertical-align: 2px;
+  vertical-align: 1px;
   color: #707076;
 }
 
 .menu-list a {
   display: block;
-  width: min(100%, 264px);
+  width: min(100%, 186px);
 }
 
 .menu-list a:hover, .back-to-top:hover {
@@ -186,24 +202,25 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 52px;
+  gap: 6px;
+  min-height: 38px;
   border: 1px solid transparent;
   border-radius: 99px;
   color: white;
   font: inherit;
-  font-size: 17px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
 }
 
 .primary {
+  min-width: 104px;
   background: var(--blue);
 }
 
 .primary:hover {
-  background: #064ecd;
+  background: var(--blue-hover);
 }
 
 /* Footer */
@@ -213,33 +230,34 @@ h2 {
 }
 
 .footer-inner {
-  min-height: 112px;
-  gap: 30px;
+  min-height: 80px;
+  gap: 22px;
 }
 
 .site-footer img {
+  width: 66px;
   filter: invert(1);
 }
 
 .site-footer small {
   color: #c3c6cb;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .back-to-top {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
   margin-left: auto;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .back-to-top::after {
   content: "";
-  width: 17px;
-  height: 17px;
+  width: 14px;
+  height: 14px;
   background: url("../assets/icons/arrow.svg") center / contain no-repeat;
   transform: rotate(-90deg);
 }
@@ -252,7 +270,6 @@ h2 {
 
   h2 {
     font-size: 24px;
-    line-height: 36px;
     letter-spacing: -0.4px;
   }
 
@@ -289,14 +306,22 @@ h2 {
     line-height: 44px;
   }
 
+  .menu-list small {
+    margin-left: 20px;
+    vertical-align: 2px;
+  }
+
   .menu-list a {
     width: 100%;
   }
 
   .button {
     min-height: 46px;
-    gap: 6px;
     font-size: 15px;
+  }
+
+  .primary {
+    min-width: 130px;
   }
 
   .footer-inner {
@@ -314,12 +339,17 @@ h2 {
   .site-footer small {
     grid-row: 2;
     grid-column: 1 / -1;
-    font-size: 12px;
     line-height: 22px;
   }
 
   .back-to-top {
+    gap: 8px;
     font-size: 13px;
+  }
+
+  .back-to-top::after {
+    width: 17px;
+    height: 17px;
   }
 }
 
