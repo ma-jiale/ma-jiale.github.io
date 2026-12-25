@@ -93,11 +93,12 @@ h2 {
   min-height: 44px;
 }
 
-/* The logo follows the screen edge while the menu lines up with the page content. */
+/* The logo shares the mobile gutter and stays 24px from the safe edge on wider screens. */
 .site-header .brand {
   position: absolute;
   inset-block: 0;
   left: env(safe-area-inset-left, 0px);
+  margin-left: min(var(--gutter), 24px);
 }
 
 /* A line below the logo leaves the full wordmark visible during keyboard navigation. */
